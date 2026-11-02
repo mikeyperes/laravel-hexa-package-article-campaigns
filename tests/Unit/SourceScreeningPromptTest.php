@@ -77,6 +77,30 @@ final class SourceScreeningPromptTest extends TestCase
         $this->assertSame('', $results[3]->toArray()['reject_code']);
     }
 
+    /** CAMPAIGN-BUG-247: scope may qualify a format-only taxonomy, never widen one. */
+    public function test_format_only_scope_is_shared_by_both_paths_without_weakening_category_binding(): void
+    {
+        $prompt = new SourceClassificationPrompt();
+        $formats = [['name' => 'Press Release'], ['name' => 'Features']];
+        $publication = ['campaign_focus' => 'Family offices and wealth strategy.'];
+        $source = ['title' => 'Family office expands', 'url' => 'https://news.example/a', 'text' => 'Reporting'];
+        $note = 'Category scope note (rules 11 and 13):';
+        $this->assertStringContainsString($note, $prompt->user($source, $formats, $publication));
+        $this->assertStringContainsString($note, $prompt->screenUser([$source], $formats, $publication));
+        $this->assertStringContainsString('positive subject explicitly stated', $prompt->user($source, $formats, $publication));
+        $this->assertStringNotContainsString($note, $prompt->user($source, $formats));
+        $this->assertStringNotContainsString($note, $prompt->user($source, [], $publication));
+        $this->assertStringNotContainsString($note, $prompt->user($source, self::CATEGORIES, $publication));
+        $this->assertStringNotContainsString($note, $prompt->user($source, [['name' => 'Women Entrepreneurs']], $publication));
+        $this->assertNull($prompt->parse('{"category":"Wealth","fits_publication":true}', $formats));
+        $this->assertStringContainsString('exclusions alone', $prompt->system());
+        $this->assertStringContainsString('all numbered rules still apply', $prompt->screenSystem());
+        foreach (['promotional', 'press_release', 'thin', 'repeat', 'stale'] as $code) {
+            $this->assertStringContainsString($code.' (', $prompt->system());
+            $this->assertStringContainsString($code.' (', $prompt->screenSystem());
+        }
+    }
+
     public function test_answers_map_to_candidates_by_id_and_bad_rows_stay_null(): void
     {
         $results = (new SourceClassificationPrompt())->parseScreen(

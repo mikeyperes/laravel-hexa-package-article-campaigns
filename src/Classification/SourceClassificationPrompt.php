@@ -3,6 +3,7 @@
 namespace hexa_package_article_campaigns\Classification;
 
 use hexa_package_article_campaigns\Data\SourceClassification;
+use hexa_package_article_campaigns\Discovery\HomepageCategorySearchPolicy;
 
 /**
  * Builds the structured classification request and validates the answer.
@@ -56,7 +57,9 @@ final class SourceClassificationPrompt
         $rules = [
             'Decide what the story is mainly about, not which words it happens to contain.',
             'Choose the single best category from the list, or null when none genuinely fits.',
-            'The category list is the publication\'s own editorial scope. A story whose main subject clearly belongs in one of its topical categories fits the publication.',
+            'Topical categories define the publication\'s editorial sections. A story must match a topical category whenever one is available.',
+            'Only an explicit Category scope note may allow a format category to carry a story whose main subject independently matches the supplied editorial focus. A format label, publication name, exclusions alone, or passing mention never establishes a topic. Explain the positive subject match in reason.',
+            'A category named Press Release never excuses promotional or reprinted-release content; all numbered rules still apply.',
             'Check the story against every numbered rule. fits_publication is false when any rule fails; put that rule\'s code (the word before the brackets) in reject_code and say in reason what in the text breaks it:',
         ];
         foreach (StoryChecklist::judgeLines() as $line) {
@@ -97,6 +100,13 @@ final class SourceClassificationPrompt
             }
         }
 
+        // CRITICAL - see BUGLOG.md CAMPAIGN-BUG-247. A format-only taxonomy
+        // cannot supply a topic; an explicit focus must independently supply it.
+        $scope = $this->categoryScopeNote($categories, $publication);
+        if ($scope !== null) {
+            $lines[] = $scope;
+        }
+
         $lines[] = 'Categories:';
         foreach ($this->categoryNames($categories) as $name => $description) {
             $lines[] = '- '.$name.($description !== '' ? ': '.$description : '');
@@ -114,6 +124,34 @@ final class SourceClassificationPrompt
         $lines[] = '</source>';
 
         return implode("\n", $lines);
+    }
+
+    /**
+     * Keep topic requirements unchanged for mixed/topical taxonomies.
+     *
+     * @param array<int, array<string, mixed>> $categories
+     * @param array<string, mixed> $publication
+     */
+    private function categoryScopeNote(array $categories, array $publication): ?string
+    {
+        if ($this->categoryNames($categories) === []
+            || (! $this->filled($publication['focus'] ?? null)
+                && ! $this->filled($publication['campaign_focus'] ?? null))) {
+            return null;
+        }
+
+        $policy = new HomepageCategorySearchPolicy();
+        foreach ($categories as $category) {
+            if (! is_array($category) || trim((string) ($category['name'] ?? '')) === '') {
+                continue;
+            }
+            if (! $policy->generic((string) $category['name'])
+                && $policy->laneSourceFormat($category) === null) {
+                return null;
+            }
+        }
+
+        return 'Category scope note (rules 11 and 13): All listed categories describe formats or general sections. Choose one only if the story independently matches a positive subject explicitly stated in Publication focus or Campaign focus. If no positive subject is stated or matched, reject as format_only. Do not infer a subject from the publication name or exclusions. This does not broaden the supplied editorial scope or waive any other rule.';
     }
 
     /**

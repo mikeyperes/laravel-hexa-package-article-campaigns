@@ -43,3 +43,14 @@ the Publish app's BUGLOG, before changing campaign code. Code marked
 `CRITICAL — see BUGLOG.md CAMPAIGN-BUG-NNN` must not be removed or simplified
 away. New critical campaign bugs are logged there in the same commit as their
 patch.
+
+## Source screening with general categories
+
+Screening and single-source classification use the same numbered checklist.
+When every manifest category is a general section or source format, an explicit
+publication or campaign focus may supply the subject. The story must independently
+match a positive subject in that focus; category names, publication names and
+exclusions alone do not qualify it. A taxonomy with a topical section still
+requires that topical match. Format delivery never waives promotion, reprinted
+release, freshness, source depth or other exclusions, and category names remain
+limited to the manifest allowlist.

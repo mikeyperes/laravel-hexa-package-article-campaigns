@@ -1,5 +1,15 @@
 # Campaign Bug Log — laravel-hexa-package-article-campaigns
 
+## CAMPAIGN-BUG-247: Format-only categories rejected explicitly scoped reporting
+
+- **Severity:** High
+- **Status:** Patched 2026-11-01 23:15:16 EST.
+- **Symptom:** Daily campaigns 56 and 63 rejected every source under rule 13 because their approved categories contain only Features and Press Release.
+- **Impact:** Four requested articles could not proceed even though saved campaign instructions define their editorial subjects.
+- **Root cause:** The shared checklist required a topical category unconditionally, contradicting the supplied campaign focus for format-only taxonomies.
+- **Patch:** Both batch screening and single-source classification receive one conditional scope note, using the existing generic/source-format policy. Only a taxonomy with no topical category and a supplied focus receives it. The judge must identify a positive subject in that focus and a substantive story match; names and exclusions alone remain insufficient. Mixed/topical taxonomies still require their topical category.
+- **Guard:** SourceClassificationPrompt::categoryScopeNote and StoryChecklist rules 11/13 preserve exact category allowlisting, explicit subject scope, promotion/reprinted-release exclusions and every other checklist rule. Search/manifest/qualified-child semantics from CAMPAIGN-BUG-153/158/159/177 are unchanged.
+
 ## CAMPAIGN-BUG-177 — Saved campaign scope was discarded before source searches and screening
 
 - **Severity:** High
