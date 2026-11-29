@@ -23,7 +23,7 @@
 ## CAMPAIGN-BUG-159 — Qualified child lanes searched only their parent's subject
 
 - **Severity:** High
-- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.7 and laravel-hexa-app-publish 18.33.14, 2026-09-30 18:25:00 EST.
+- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.7 and the Publish application 18.33.14, 2026-09-30 18:25:00 EST.
 - **Symptom:** Grit Daily (campaign 58) daily queue DQ-20260930-0001 item 41:
   the "Women Entrepreneurs" lane (`/category/entrepreneurship/women-entrepreneurs/`)
   compiled terms `["entrepreneurship"]` and queries "entrepreneurship news",
@@ -75,7 +75,7 @@
 ## CAMPAIGN-BUG-158 — Facet lanes searched the bare facet, not the publication's subject
 
 - **Severity:** High
-- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.6 and laravel-hexa-app-publish 18.33.13, 2026-09-30 17:35:37 EST.
+- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.6 and the Publish application 18.33.13, 2026-09-30 17:35:37 EST.
 - **Symptom:** Mens Golf Journal (campaign 73) daily queue DQ-20260930-0001
   item 35 failed five times on 2026-09-30. Every slot landed in the "Brands"
   lane, whose compiled queries were "brands news" and "brand news", and drew
@@ -121,7 +121,7 @@
 ## CAMPAIGN-BUG-153 — Podcast lanes searched the bare medium, not the publication topic
 
 - **Severity:** High
-- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.5 and laravel-hexa-app-publish 18.33.7, 2026-09-30 14:32:09 EST.
+- **Status:** Fixed in laravel-hexa-package-article-campaigns 1.4.5 and the Publish application 18.33.7, 2026-09-30 14:32:09 EST.
 - **Symptom:** Smartech Daily (campaign 59) queue item 19 failed five times on
   2026-09-30. The "Plugged In" lane (`/category/podcasts/plugged-in/`) drew
   celebrity gossip (article 8017), a TV recap podcast (8018), a Gaza media
@@ -163,7 +163,7 @@
 ## CAMPAIGN-BUG-147 — The source pool still chose categories by title words
 
 - **Severity:** High
-- **Status:** Fixed in laravel-hexa-app-publish 18.30.4 and laravel-hexa-package-article-campaigns 1.4.4, 2026-09-27 21:38:32 EST.
+- **Status:** Fixed in the Publish application 18.30.4 and laravel-hexa-package-article-campaigns 1.4.4, 2026-09-27 21:38:32 EST.
 - **Symptom:** A campaign-58 pool refresh rejected 38 of 58 category checks with
   `category_mismatch`, `publication_subject_mismatch` or
   `source_format_mismatch`, decided by whether a title contained a category's
@@ -226,14 +226,14 @@
 ## CAMPAIGN-BUG-137 — The registry declared repair, but no gate used it
 
 - **Severity:** High
-- **Status:** Patched 2026-09-27 04:16:22 EST; released in 1.4.1 with laravel-hexa-app-publish 18.28.0.
+- **Status:** Patched 2026-09-27 04:16:22 EST; released in 1.4.1 with the Publish application 18.28.0.
 - **Symptom:** Paid drafts that failed only an excerpt or image check were
   thrown away and the campaign paid for a new article.
 - **Patch:** `complete_excerpt`, `featured_image_relevance` and
   `inline_image_relevance` are `repair` gates, and `repairs()` tells the
   application which failed gates it may fix without AI before redelivering.
 - **Guard:** `CampaignPaidDraftResumerTest::test_the_registry_marks_exactly_the_repairable_gates`
-  in laravel-hexa-app-publish.
+  in the Publish application.
 
 ---
 
@@ -241,7 +241,7 @@
 
 - **Severity:** High
 - **Status:** Patched 2026-09-26 22:45 EST; released in 1.3.0 with
-  laravel-hexa-app-publish 18.25.0.
+  the Publish application 18.25.0.
 - **Impact:** Category and publication-fit decisions were made by matching
   words in titles, snippets and the first 1,600 characters. They blocked good
   drafts after payment (Publication fit was the largest failure class) and let
@@ -496,7 +496,7 @@ involve this generic engine. Bug IDs are shared with the Publish app log, so
 ## Rules for every contributor and AI agent
 
 1. **Read this file and the
-   [laravel-hexa-app-publish BUGLOG](https://github.com/mikeyperes/laravel-hexa-app-publish/blob/main/BUGLOG.md)
+   the Publish application’s `BUGLOG.md`
    before changing scheduling, pool definitions, manifest mapping, eligibility,
    spend or concurrency policy.**
 2. Code marked `CRITICAL — see BUGLOG.md CAMPAIGN-BUG-NNN` is a regression
@@ -771,7 +771,7 @@ so provider retries and failures cannot disappear beneath a successful total.
 ## CAMPAIGN-BUG-003 — Manifest-only pool validation invalidated live campaigns
 
 - **Severity:** Critical (caused the 41-hour scheduler outage logged as
-  CAMPAIGN-BUG-001 in laravel-hexa-app-publish)
+  CAMPAIGN-BUG-001 in the Publish application)
 - **Status:** Open — plugin rollout to affected sites in progress
 - **Code here:** `src/Discovery/HomepageCategoryPoolDefinition.php`
   `isUsableManifestDefinition()`; `src/Discovery/PublicationManifestMapper.php`
@@ -801,7 +801,7 @@ affects, and the plugin version it depends on must be released first.
   profile with `surface = headline`, plus wider medical and transport triggers;
   `matchesPublicationFocus()` headline-only surface.
 
-**Guard — do not remove.** Code marked `CRITICAL — see laravel-hexa-app-publish
+**Guard — do not remove.** Code marked `CRITICAL — see the Publish application
 BUGLOG.md CAMPAIGN-BUG-006`. An empty focus silently disables the focus gate.
 
 **Superseding correction.** The campaign-editorial fallback fixed a missing
@@ -822,7 +822,7 @@ passes founder, small-business and company stories.
 ## CAMPAIGN-BUG-009 — Generic-only homepages failed the scan
 
 - **Severity:** High
-- **Status:** Patched 2026-09-16 — full entry in the laravel-hexa-app-publish BUGLOG
+- **Status:** Patched 2026-09-16 — full entry in the Publish application’s BUGLOG.md
 - **Code here:** `PublicationManifestMapper::buildSearchCategories()` falls back
   to focus terms when no section has a specific subject. A campaign-topic phrase
   fallback was removed in 1.0.7 after it produced lanes that never passed
@@ -833,11 +833,11 @@ passes founder, small-business and company stories.
 ## CAMPAIGN-BUG-011 — Sentence-style discovery query returned nothing
 
 - **Severity:** High
-- **Status:** Patched 2026-09-17 in 1.0.7 — full entry in the laravel-hexa-app-publish BUGLOG
+- **Status:** Patched 2026-09-17 in 1.0.7 — full entry in the Publish application’s BUGLOG.md
 - **Code here:** `CampaignSourceRelevancePolicy::alignDiscoveryQueryWithResolvedIntent()`
   now builds a compact OR-group query without instruction prose.
 
-**Guard — do not remove.** Code marked `CRITICAL — see laravel-hexa-app-publish
+**Guard — do not remove.** Code marked `CRITICAL — see the Publish application
 BUGLOG.md CAMPAIGN-BUG-011`.
 
 ---
@@ -893,7 +893,7 @@ or regulation headline.
 
 - **Severity:** High (paid refinement could never be accepted)
 - **Status:** Patched 2026-09-18 20:03:02 EST in 1.1.3
-- **Owner:** also logged in laravel-hexa-app-publish
+- **Owner:** also logged in the Publish application
 
 **Impact.** Law News Day article 7559 used one paid Haiku refinement pass to
 address semantic and metadata findings. The model returned revised prose but
@@ -922,7 +922,7 @@ substituted and newly invented images.
 
 - **Severity:** High (a reserved campaign slot failed before generation)
 - **Status:** Patched 2026-09-19 12:14 EST in 1.1.4
-- **Owner:** also logged in laravel-hexa-app-publish
+- **Owner:** also logged in the Publish application
 
 **Impact.** Rich Reporter operation 6777 selected one 57,061-character annual
 celebrity-obituary roundup. Extraction accepted it, but the writer correctly
@@ -949,7 +949,7 @@ publication-ready source.
 
 - **Severity:** High (wrong category and off-topic media reached a live post)
 - **Status:** Patched 2026-09-19 12:36 EST in 1.1.5
-- **Owner:** also logged in laravel-hexa-app-publish
+- **Owner:** also logged in the Publish application
 
 **Impact.** Rich Reporter article 7605 was locked to `Travel` because its
 source headline ended with “luxury travel,” although the complete article was
@@ -979,7 +979,7 @@ and never use one incidental phrase as proof that a category dominates.
 
 - **Severity:** High (the supported no-AI correction route could not repair the live post)
 - **Status:** Patched 2026-09-19 12:51 EST in 1.1.6
-- **Owner:** also logged in laravel-hexa-app-publish
+- **Owner:** also logged in the Publish application
 
 **Impact.** Rich Reporter article 7605 was correctly reclassified from its
 incidental discovery lane to the dominant complete-source category before the

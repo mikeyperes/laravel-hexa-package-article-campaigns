@@ -24,7 +24,7 @@ final class HomepageCategoryQueryPlanner
             static fn (mixed $category): bool => is_array($category)
                 && ($categoryName === null || strcasecmp($categoryName, (string) ($category['name'] ?? '')) === 0),
         ));
-        // CRITICAL — see laravel-hexa-app-publish BUGLOG.md CAMPAIGN-BUG-229. A
+        // CRITICAL — see the Publish application’s BUGLOG.md CAMPAIGN-BUG-229. A
         // lane's few compiled phrases returned the same stories on every
         // refill, so pools stayed tiny. Each news lane also searches its subject
         // from distinct news angles; each angle is its own result set.
@@ -38,7 +38,7 @@ final class HomepageCategoryQueryPlanner
         $seen = [];
         for ($index = 0; $index < $maximumVariants && count($planned) < $limit; $index++) {
             foreach ($lanes as $lane) {
-                // CRITICAL — see laravel-hexa-app-publish BUGLOG.md CAMPAIGN-BUG-228.
+                // CRITICAL — see the Publish application’s BUGLOG.md CAMPAIGN-BUG-228.
                 // WordPress category names arrive HTML-escaped ("Health &amp; Wellness");
                 // the escape must not be searched literally.
                 $query = trim(html_entity_decode((string) (($lane['queries'] ?? [])[$index] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));

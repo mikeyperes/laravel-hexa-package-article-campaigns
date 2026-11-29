@@ -463,7 +463,7 @@ class CampaignSourceRelevancePolicy
             return $query;
         }
 
-        // CRITICAL — see laravel-hexa-app-publish BUGLOG.md CAMPAIGN-BUG-011. Keyword
+        // CRITICAL — see the Publish application’s BUGLOG.md CAMPAIGN-BUG-011. Keyword
         // providers AND every word: a sentence-style query ("recent celebrity business
         // deals ... reported in the last 14 days excluding evergreen guides") returned
         // nothing from Google News RSS and HTTP 422 from NewsData. Keep the alignment as a
