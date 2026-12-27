@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0 (2026-12-26 EST)
+
+- The source content policy also owns where the article text ends, its word count and why a read page cannot be a source, moved unchanged from the Publish application.
+
 ## 1.12.0 (2026-12-26 EST)
 
 - Own why a candidate story may not be used in a section (CandidateRejectionPolicy), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-153, 158, 159).

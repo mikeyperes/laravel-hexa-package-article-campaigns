@@ -79,6 +79,52 @@ final class CampaignSourceContentPolicy
         ];
     }
 
+    /** The article's own words: the text up to the writer's disclosure or biography. */
+    public function articleText(string $extracted): string
+    {
+        return trim((string) preg_split(
+            '/This article was written by|Analyst[\x{2019}\x{0027}]s Disclosure:|(?:^|\R)About the author\s*[:\r\n]/iu',
+            trim($extracted),
+            2,
+        )[0]);
+    }
+
+    /** How many words a reader sees, without markup. */
+    public function wordCount(string $text): int
+    {
+        return str_word_count(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
+    /**
+     * Why a page that was read cannot be the source of an article, or null when it can:
+     * not an article, too short for this campaign, or more than the writer can take.
+     *
+     * @return array{0: string, 1: string}|null a short code and the plain reason
+     */
+    public function refusal(string $url, string $title, string $text, int $minimumWords): ?array
+    {
+        $source = ['url' => $url, 'title' => $title, 'text' => $text];
+        $inspection = $this->inspect($source);
+        if (! $inspection['accepted']) {
+            return [(string) $inspection['reason'], match ($inspection['reason']) {
+                'video_catalogue_not_article' => 'The page is a list of videos, not an article.',
+                'video_page_without_article_text' => 'The page is a video with a short caption and no article text.',
+                'paywall_teaser_not_article' => 'Only a paywall teaser was readable; the article is behind a subscription.',
+                'encoded_or_corrupted_text' => 'The page text came back garbled or encoded.',
+                default => 'The page is not a readable article.',
+            }];
+        }
+        $words = $this->wordCount($text);
+        if ($words < $minimumWords) {
+            return ['too_short', 'Only '.$words.' words of article text; this campaign needs at least '.$minimumWords.'.'];
+        }
+        if ((new CampaignSourcePacketBudgetPolicy())->fit([$source])['selected'] === []) {
+            return ['too_long', 'The article text is '.mb_strlen($text).' characters, more than the writer can read at once.'];
+        }
+
+        return null;
+    }
+
     /**
      * Share of 100-word chunks that mention at least two headline words, or
      * null when the page is too short or the headline too generic to judge.
