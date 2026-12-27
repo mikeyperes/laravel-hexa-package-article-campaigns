@@ -15,5 +15,6 @@ application supplies those.
 - Call `hexa_package_article_campaigns\Discovery\HomepageCategorySearchPolicy`: the word rules of a section.
 - Call `hexa_package_article_campaigns\Discovery\CandidateRanking`: how old a story may be and which one comes first.
 - Call `hexa_package_article_campaigns\Policies\CampaignSourceContentPolicy`: whether a page is a readable article.
+- Call `hexa_package_article_campaigns\Policies\CandidateRejectionPolicy`: why a candidate story may not be used in a section.
 - Call `hexa_package_article_campaigns\Policies\CampaignEventDuplicatePolicy`: whether two headlines tell the same event.
 - Call `hexa_package_article_campaigns\State\CandidatePoolStateMachine`: the next state of a candidate story.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0 (2026-12-26 EST)
+
+- Own why a candidate story may not be used in a section (CandidateRejectionPolicy), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-153, 158, 159).
+
 ## 1.11.0 (2026-12-26 EST)
 
 - Own how old a candidate story may be and which candidate a campaign looks at first (CandidateRanking), moved unchanged from the Publish application.
