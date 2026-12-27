@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0 (2026-12-26 EST)
+
+- Own whether a corrected article may go out, how, and which findings stop it (CorrectionDeliveryPolicy), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-154, 199, 200, 216).
+
 ## 1.15.0 (2026-12-26 EST)
 
 - Own what a sent article correction changes, or why it is refused (CorrectionNormalizer), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-027, 029, 033, 121, 213, 215). The application describes the saved article through the CorrectionTarget contract.

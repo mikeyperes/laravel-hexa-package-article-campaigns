@@ -20,3 +20,4 @@ application supplies those.
 - Call `hexa_package_article_campaigns\Policies\CampaignEventDuplicatePolicy`: whether two headlines tell the same event.
 - Call `hexa_package_article_campaigns\State\CandidatePoolStateMachine`: the next state of a candidate story.
 - Call `hexa_package_article_campaigns\Refinement\CorrectionNormalizer`: the article fields a sent correction changes, or why it is refused.
+- Call `hexa_package_article_campaigns\Refinement\CorrectionDeliveryPolicy`: whether a corrected article may go out, how, and what stops it.
