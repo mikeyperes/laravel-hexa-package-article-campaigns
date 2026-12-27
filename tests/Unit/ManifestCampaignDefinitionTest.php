@@ -73,6 +73,7 @@ final class ManifestCampaignDefinitionTest extends TestCase
         $this->assertContains('security news', $lane['queries']);
     }
 
+    /** A focus comes only from the campaign's saved topic (cb5e641, CAMPAIGN-BUG-177), never from a name. */
     public function test_publication_identity_never_creates_a_hidden_niche_focus(): void
     {
         $categories = [
@@ -85,7 +86,7 @@ final class ManifestCampaignDefinitionTest extends TestCase
             $categories,
             'Daily Ledger',
             'Independent reporting across business, fashion, politics and travel.',
-        ), ['name' => 'Celebrity Wealth Daily', 'topic' => 'celebrities, luxury and net worth']);
+        ), ['name' => 'Celebrity Wealth Daily']);
         $specialist = $this->map($this->manifest(
             [$this->category(91, 'Business Law', 'business-law')],
             'Court Ledger',

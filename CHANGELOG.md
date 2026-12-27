@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.3 (2026-12-26 EST)
+
+- Correct a test written before saved campaign topics became a source scope (cb5e641, CAMPAIGN-BUG-177).
+
 ## 1.10.2 (2026-11-28 EST)
 
 - Describe application-owned regression references without tying shared source to an application package name.
