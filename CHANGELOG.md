@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0 (2026-12-26 EST)
+
+- Own what a sent article correction changes, or why it is refused (CorrectionNormalizer), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-027, 029, 033, 121, 213, 215). The application describes the saved article through the CorrectionTarget contract.
+
 ## 1.14.0 (2026-12-26 EST)
 
 - Own which stories go together in one article (CandidateSelection), moved unchanged from the Publish application.
