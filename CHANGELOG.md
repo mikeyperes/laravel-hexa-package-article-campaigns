@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0 (2026-12-26 EST)
+
+- Own how old a candidate story may be and which candidate a campaign looks at first (CandidateRanking), moved unchanged from the Publish application.
+
 ## 1.10.3 (2026-12-26 EST)
 
 - Correct a test written before saved campaign topics became a source scope (cb5e641, CAMPAIGN-BUG-177).
