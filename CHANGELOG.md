@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0 (2026-12-26 EST)
+
+- Own which stories go together in one article (CandidateSelection), moved unchanged from the Publish application.
+
 ## 1.13.0 (2026-12-26 EST)
 
 - The source content policy also owns where the article text ends, its word count and why a read page cannot be a source, moved unchanged from the Publish application.
