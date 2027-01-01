@@ -8,7 +8,7 @@ Holds the rules of an article campaign: what a campaign covers, which stories it
 - Package slug: `article-campaigns`
 - Composer name: `hexawebsystems/laravel-hexa-package-article-campaigns`
 - PHP namespace: `hexa_package_article_campaigns`
-- Version: `1.16.2`
+- Version: `1.16.3`
 - Installed on: Publish
 
 ## Required packages and tools

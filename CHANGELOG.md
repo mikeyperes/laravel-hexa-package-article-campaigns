@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.16.3 - 2027-01-01
+- Changed: Rule 20 (Not a repeat) lets a follow-up on a running story pass when its text reports a new fact, such as a ruling, result, new figure, decision or arrest.
+
 ## 1.16.2 - 2027-01-01
 - Fixed: Searches that ask for press releases run after every other search of a campaign (CAMPAIGN-BUG-261 in the Publish application's bug log). The story rules refuse reprinted releases, so 9 of 340 such stories were accepted in 30 days while real topics waited.
 
