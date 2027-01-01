@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.16.1 - 2027-01-01
+- Changed: A source story needs 250 words, down from 400 (`CampaignArticleLengthPolicy::minimumSourceWords`). In 30 days 1,477 stories were refused as too short and 845 of them held 200 to 399 words. The article's own length rules are unchanged.
+
 ## 1.16.0 - 2026-12-26
 - Added: The package owns whether a corrected article may go out, how, and which findings stop it (`CorrectionDeliveryPolicy`), moved unchanged from the Publish application with its incident guards (CAMPAIGN-BUG-154, 199, 200, 216).
 

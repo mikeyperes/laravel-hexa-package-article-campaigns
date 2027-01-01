@@ -14,8 +14,8 @@ final class CampaignArticleLengthPolicyTest extends TestCase
         $this->assertSame(400, $policy->minimumArticleWords());
         $this->assertSame(350, $policy->minimumArticleWords(200));
         $this->assertSame(450, $policy->minimumArticleWords(650));
-        $this->assertSame(400, $policy->minimumSourceWords(650));
-        $this->assertSame(350, $policy->minimumSourceWords(350));
+        $this->assertSame(250, $policy->minimumSourceWords(650));
+        $this->assertSame(250, $policy->minimumSourceWords(350));
         $this->assertSame(427, $policy->minimumAcceptedArticleWords(650));
         $this->assertSame(380, $policy->minimumAcceptedArticleWords(400));
         $this->assertSame(350, $policy->minimumAcceptedArticleWords(350));

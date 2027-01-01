@@ -11,7 +11,8 @@ final class CampaignArticleLengthPolicy
 
     private const MAXIMUM_ARTICLE_FLOOR = 450;
 
-    private const MAXIMUM_SINGLE_SOURCE_FLOOR = 400;
+    /** Fewest words a source story needs. Lowered from 400 on 2027-01-01: 845 of 1,477 stories refused as too short in 30 days held 200 to 399 words. */
+    private const MAXIMUM_SINGLE_SOURCE_FLOOR = 250;
 
     private const ACCEPTANCE_TOLERANCE_PERCENT = 5;
 
