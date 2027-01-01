@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.16.2 - 2027-01-01
+- Fixed: Searches that ask for press releases run after every other search of a campaign (CAMPAIGN-BUG-261 in the Publish application's bug log). The story rules refuse reprinted releases, so 9 of 340 such stories were accepted in 30 days while real topics waited.
+
 ## 1.16.1 - 2027-01-01
 - Changed: A source story needs 250 words, down from 400 (`CampaignArticleLengthPolicy::minimumSourceWords`). In 30 days 1,477 stories were refused as too short and 845 of them held 200 to 399 words. The article's own length rules are unchanged.
 

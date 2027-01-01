@@ -36,7 +36,7 @@ final class HomepageCategoryQueryPlanner
 
         $planned = [];
         $seen = [];
-        for ($index = 0; $index < $maximumVariants && count($planned) < $limit; $index++) {
+        for ($index = 0; $index < $maximumVariants; $index++) {
             foreach ($lanes as $lane) {
                 // CRITICAL — see the Publish application’s BUGLOG.md CAMPAIGN-BUG-228.
                 // WordPress category names arrive HTML-escaped ("Health &amp; Wellness");
@@ -49,13 +49,23 @@ final class HomepageCategoryQueryPlanner
 
                 $planned[] = ['category' => $lane, 'query' => $query];
                 $seen[$key] = true;
-                if (count($planned) >= $limit) {
-                    break 2;
-                }
             }
         }
 
-        return $planned;
+        // Summary: searches that ask for press releases run after every other search.
+        // Issue: a site's Press Releases section put "women business leadership press release" first in line, and the
+        // story rules refuse reprinted releases in every section: 9 of 340 stories it found in 30 days were accepted,
+        // while the campaign's real topics waited behind it and its stock stayed empty.
+        // Solution: keep the searches, since they find a usable story now and then, but spend a refill on them last.
+        // CRITICAL - see the Publish application's BUGLOG.md CAMPAIGN-BUG-261.
+        // Test: test_press_release_searches_run_last
+        $release = static fn (array $item): bool => preg_match('/\b(?:press|news) releases?\b/i', $item['query']) === 1;
+        $planned = array_merge(
+            array_filter($planned, static fn (array $item): bool => ! $release($item)),
+            array_filter($planned, $release),
+        );
+
+        return array_slice($planned, 0, $limit);
     }
 
     /** News-event angles; each pulls a different slice of a subject's coverage. */
