@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.17.0 - 2027-01-01
+- Added from the Publish application: `CampaignSeoFocusKeywordResolver`, `SourceAccessDiagnosis` and `AutoWritingPace`, unchanged, so any application with campaigns can use them.
+
 ## 1.16.3 - 2027-01-01
 - Changed: Rule 20 (Not a repeat) lets a follow-up on a running story pass when its text reports a new fact, such as a ruling, result, new figure, decision or arrest.
 

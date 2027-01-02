@@ -29,6 +29,9 @@ application supplies those.
 - Call `hexa_package_article_campaigns\Policies\CampaignArticleLengthPolicy`: how many words an article and its sources need.
 - Call `hexa_package_article_campaigns\Policies\CampaignTaxonomyPolicy`: the categories and tags an article may have.
 - Call `hexa_package_article_campaigns\Gates\CampaignGateRegistry`: the checks of an article and what a failure does.
+- Call `hexa_package_article_campaigns\Policies\CampaignSeoFocusKeywordResolver`: the search phrase of an article, taken from its own title and opening.
+- Call `hexa_package_article_campaigns\Policies\SourceAccessDiagnosis`: why an outlet's page could not be read, in plain words.
+- Call `hexa_package_article_campaigns\Scheduling\AutoWritingPace`: whether the next automatic article may start.
 - Call `hexa_package_article_campaigns\Scheduling\CampaignSchedulePolicy`: when a campaign runs next.
 - Call `hexa_package_article_campaigns\Orchestration\CampaignWorkflowOrchestrator`: the four steps of a run, through `Contracts\CampaignWorkflowPort`.
 - Call `hexa_package_article_campaigns\State\CandidatePoolStateMachine`: the next state of a candidate story.
